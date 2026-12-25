@@ -117,6 +117,53 @@ Opaque MaybeUninit padding preserves C layout without reading unspecified bytes.
 Xattr size queries avoid assuming absent buffer contents are initialized, and ancillary messages clamp lengths to available storage and complete descriptors.
 Reviewed full Apple allocation, platform flag values and cfg changes, zero ioctl arguments, and 32-bit UID/GID syscall selection in the packaged sources."""
 
+[[audits.serde]]
+who = "Claude Code (automated source review)"
+criteria = "safe-to-deploy"
+delta = "1.0.229 -> 1.0.230"
+notes = """
+Automated delta review from the existing exempted baseline, without a new full baseline audit.
+The minimum Rust version rises from 1.56 to 1.71, and the build script and the sources drop their conditions for older compilers.
+CStr now comes from core in every configuration, and target_has_atomic alone selects the atomic implementations.
+The remaining edits inline format arguments, use is_some_and, and reword one deprecation notice.
+No new unsafe code, dependency, build script or native authority is introduced."""
+
+[[audits.serde_core]]
+who = "Claude Code (automated source review)"
+criteria = "safe-to-deploy"
+delta = "1.0.229 -> 1.0.230"
+notes = """
+Automated delta review from the existing exempted baseline, without a new full baseline audit.
+The minimum Rust version rises from 1.56 to 1.71, and the build script and the sources drop their conditions for older compilers.
+CStr now comes from core in every configuration, and target_has_atomic alone selects the atomic implementations.
+The remaining edits inline format arguments without changing a message, and remove a nightly attribute that only the unstable feature enabled.
+No new unsafe code, dependency, build script or native authority is introduced."""
+
+[[audits.serde_derive]]
+who = "Claude Code (automated source review)"
+criteria = "safe-to-deploy"
+delta = "1.0.229 -> 1.0.230"
+notes = """
+Automated delta review from the existing exempted baseline, without a new full baseline audit.
+The generated Serialize and Deserialize implementations lose the automatically_derived attribute, which only lints and tools read.
+The other generated code, the parser and the dependencies are unchanged.
+No new unsafe code, build script or native authority is introduced."""
+
+[[audits.serde_json]]
+who = "Claude Code (automated source review)"
+criteria = "safe-to-deploy"
+delta = "1.0.151 -> 1.0.157"
+notes = """
+Automated delta review from the existing exempted baseline, without a new full baseline audit.
+A map key of type bool stays unread until the parser recognizes the word, so an error message holds valid UTF-8.
+RawValue validates text from other deserializers before the unchanged transmute, and refuses a nested raw value.
+Display for Value collects complete writes of the serializer in 128 bytes before the existing from_utf8_unchecked call.
+The build script newly writes two modules with constant text to OUT_DIR, and the library includes one of them.
+The skip parser loses a branch that no input reached, and errors about invalid UTF-8 name the position of the first wrong byte.
+Conversion to f32 rejects a value outside its range, and arbitrary_precision keeps the sign of negative zero.
+The new foldhash dependency is optional and serves preserve_order without std, while this workspace enables only the default features.
+No other new dependency, unsafe operation or native authority is introduced."""
+
 [[audits.simd-adler32]]
 who = "Codex (automated source review)"
 criteria = "safe-to-deploy"
