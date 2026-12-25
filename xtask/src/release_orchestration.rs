@@ -8,7 +8,7 @@ use sha2::Digest as _;
 
 use crate::release_queue::{Handoff, PendingManifest, Source, SourceClaims};
 
-const REPOSITORY: &str = "P4suta/domyjob";
+const REPOSITORY: &str = "34dipity/domyjob";
 const BUILD_WORKFLOW: &str = ".github/workflows/release.yml";
 const FINALIZE_WORKFLOW: &str = ".github/workflows/release-finalize.yml";
 const PREDICATE: &str = "https://slsa.dev/provenance/v1";
@@ -980,7 +980,7 @@ fn protects_reference(ruleset: &Value, reference: &str) -> Result<bool, Orchestr
 
 fn bypass_query(id: u64) -> String {
     format!(
-        "query {{ repository(owner: \"P4suta\", name: \"domyjob\") {{ nameWithOwner ruleset(databaseId: {id}) {{ id databaseId target enforcement source {{ __typename ... on Repository {{ nameWithOwner }} }} bypassActors(first: 1) {{ totalCount nodes {{ id }} pageInfo {{ hasNextPage }} }} }} }} }}"
+        "query {{ repository(owner: \"34dipity\", name: \"domyjob\") {{ nameWithOwner ruleset(databaseId: {id}) {{ id databaseId target enforcement source {{ __typename ... on Repository {{ nameWithOwner }} }} bypassActors(first: 1) {{ totalCount nodes {{ id }} pageInfo {{ hasNextPage }} }} }} }} }}"
     )
 }
 
@@ -2278,6 +2278,19 @@ mod tests {
             .remove("bypass_actors");
         github.set("rulesets/7", limited_rest.clone());
         (github, limited_rest)
+    }
+
+    #[test]
+    fn release_requests_name_the_project_repository() {
+        assert_eq!(
+            (
+                REPOSITORY,
+                bypass_query(7)
+                    .matches("repository(owner: \"34dipity\", name: \"domyjob\")")
+                    .count()
+            ),
+            ("34dipity/domyjob", 1)
+        );
     }
 
     #[test]
