@@ -26,7 +26,7 @@ The [retirement decision](adr/retire-agent-chat-and-retain-job-service.md) recor
 ## macOS package
 
 The macOS release uses a signed and notarized `.pkg` installer.
-After publication, download the package for the Mac's architecture from [GitHub Releases](https://github.com/P4suta/domyjob/releases).
+After publication, download the package for the Mac's architecture from [GitHub Releases](https://github.com/34dipity/domyjob/releases).
 Apple Silicon uses `domyjob-VERSION-aarch64-apple-darwin.pkg`.
 Intel uses `domyjob-VERSION-x86_64-apple-darwin.pkg`.
 Apple menu > About This Mac identifies the processor.

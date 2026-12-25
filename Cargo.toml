@@ -7,8 +7,8 @@ version = "0.0.0"
 edition = "2024"
 rust-version = "1.98.1"
 license = "MIT OR Apache-2.0"
-repository = "https://github.com/P4suta/domyjob"
-homepage = "https://github.com/P4suta/domyjob"
+repository = "https://github.com/34dipity/domyjob"
+homepage = "https://github.com/34dipity/domyjob"
 authors = ["domyjob contributors"]
 readme = "README.md"
 

@@ -13,7 +13,7 @@ concurrency:
 jobs:
   release:
     name: cut the tag
-    if: github.repository == 'P4suta/domyjob' && vars.RELEASE_PLZ_APP_CLIENT_ID != ''
+    if: github.repository_id == '1387413199' && vars.RELEASE_PLZ_APP_CLIENT_ID != ''
     runs-on: ubuntu-26.04
     timeout-minutes: 20
     environment: release-plz
@@ -65,7 +65,7 @@ jobs:
   release-pr:
     name: keep the release pull request
     needs: release
-    if: always() && github.repository == 'P4suta/domyjob' && vars.RELEASE_PLZ_APP_CLIENT_ID != ''
+    if: always() && github.repository_id == '1387413199' && vars.RELEASE_PLZ_APP_CLIENT_ID != ''
     runs-on: ubuntu-26.04
     timeout-minutes: 20
     environment: release-plz

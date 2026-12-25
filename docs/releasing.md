@@ -214,19 +214,19 @@ On the Mac, replace only the file paths in these examples:
   test -s /path/to/developer-id.p12
   base64 -i /path/to/developer-id.p12 > "$certificate_input"
   test -s "$certificate_input"
-  gh secret set APPLE_CERTIFICATE --repo P4suta/domyjob --env release < "$certificate_input"
+  gh secret set APPLE_CERTIFICATE --repo 34dipity/domyjob --env release < "$certificate_input"
 )
-gh secret set APPLE_NOTARY_KEY --repo P4suta/domyjob --env release < /path/to/AuthKey_KEYID.p8
-gh secret set APPLE_CERTIFICATE_PASSWORD --repo P4suta/domyjob --env release
-gh secret set APPLE_SIGNING_IDENTITY --repo P4suta/domyjob --env release
-gh secret set APPLE_INSTALLER_CERTIFICATE_PASSWORD --repo P4suta/domyjob --env release
-gh secret set APPLE_INSTALLER_IDENTITY --repo P4suta/domyjob --env release
-gh secret set APPLE_NOTARY_KEY_ID --repo P4suta/domyjob --env release
-gh secret set APPLE_NOTARY_ISSUER_ID --repo P4suta/domyjob --env release
-gh secret set SSLDOTCOM_USERNAME --repo P4suta/domyjob --env release
-gh secret set SSLDOTCOM_PASSWORD --repo P4suta/domyjob --env release
-gh secret set SSLDOTCOM_CREDENTIAL_ID --repo P4suta/domyjob --env release
-gh secret set SSLDOTCOM_TOTP_SECRET --repo P4suta/domyjob --env release
+gh secret set APPLE_NOTARY_KEY --repo 34dipity/domyjob --env release < /path/to/AuthKey_KEYID.p8
+gh secret set APPLE_CERTIFICATE_PASSWORD --repo 34dipity/domyjob --env release
+gh secret set APPLE_SIGNING_IDENTITY --repo 34dipity/domyjob --env release
+gh secret set APPLE_INSTALLER_CERTIFICATE_PASSWORD --repo 34dipity/domyjob --env release
+gh secret set APPLE_INSTALLER_IDENTITY --repo 34dipity/domyjob --env release
+gh secret set APPLE_NOTARY_KEY_ID --repo 34dipity/domyjob --env release
+gh secret set APPLE_NOTARY_ISSUER_ID --repo 34dipity/domyjob --env release
+gh secret set SSLDOTCOM_USERNAME --repo 34dipity/domyjob --env release
+gh secret set SSLDOTCOM_PASSWORD --repo 34dipity/domyjob --env release
+gh secret set SSLDOTCOM_CREDENTIAL_ID --repo 34dipity/domyjob --env release
+gh secret set SSLDOTCOM_TOTP_SECRET --repo 34dipity/domyjob --env release
 ```
 
 Repeat the validated base64 file-input example for the installer `.p12`, setting `APPLE_INSTALLER_CERTIFICATE` instead of `APPLE_CERTIFICATE`.
@@ -234,22 +234,22 @@ The password and fingerprint commands use hidden prompts.
 For the release-plz App, use the repository variable and the separate environment secret:
 
 ```sh
-gh variable set RELEASE_PLZ_APP_CLIENT_ID --repo P4suta/domyjob
-gh secret set RELEASE_PLZ_APP_PRIVATE_KEY --repo P4suta/domyjob --env release-plz < /path/to/release-plz-app.pem
+gh variable set RELEASE_PLZ_APP_CLIENT_ID --repo 34dipity/domyjob
+gh secret set RELEASE_PLZ_APP_PRIVATE_KEY --repo 34dipity/domyjob --env release-plz < /path/to/release-plz-app.pem
 ```
 
-`gh secret list --repo P4suta/domyjob --env release` confirms the thirteen secret names without revealing their values.
+`gh secret list --repo 34dipity/domyjob --env release` confirms the thirteen secret names without revealing their values.
 
 ## Verifying without publishing
 
 After the workflow changes are on `main` and the credentials are configured, dispatch the release workflow on `main`:
 
 ```sh
-gh workflow run release.yml --repo P4suta/domyjob --ref main
-gh run list --repo P4suta/domyjob --workflow release.yml --event workflow_dispatch --limit 5
-gh run watch RUN_ID --repo P4suta/domyjob --exit-status
-gh run download RUN_ID --repo P4suta/domyjob --name dist-pending --dir dist-pending
-gh run list --repo P4suta/domyjob --workflow release-finalize.yml --limit 5
+gh workflow run release.yml --repo 34dipity/domyjob --ref main
+gh run list --repo 34dipity/domyjob --workflow release.yml --event workflow_dispatch --limit 5
+gh run watch RUN_ID --repo 34dipity/domyjob --exit-status
+gh run download RUN_ID --repo 34dipity/domyjob --name dist-pending --dir dist-pending
+gh run list --repo 34dipity/domyjob --workflow release-finalize.yml --limit 5
 ```
 
 Use the run ID returned by `gh run list` for the dispatched commit.
@@ -263,11 +263,11 @@ The finalizer runs automatically after the build with a two-minute initial grace
 To check the same original submissions immediately without rebuilding or using another signing allowance, dispatch the finalizer on `main`:
 
 ```sh
-gh workflow run release-finalize.yml --repo P4suta/domyjob --ref main -f run_id=ORIGINAL_RUN_ID
-gh run list --repo P4suta/domyjob --workflow release-finalize.yml --limit 5
-gh run watch FINALIZER_RUN_ID --repo P4suta/domyjob --exit-status
-gh run download FINALIZER_RUN_ID --repo P4suta/domyjob --name dist-ready-ORIGINAL_RUN_ID-ORIGINAL_ATTEMPT --dir dist-ready
-gh run download FINALIZER_RUN_ID --repo P4suta/domyjob --name dist-verified-ORIGINAL_RUN_ID-ORIGINAL_ATTEMPT --dir dist-verified
+gh workflow run release-finalize.yml --repo 34dipity/domyjob --ref main -f run_id=ORIGINAL_RUN_ID
+gh run list --repo 34dipity/domyjob --workflow release-finalize.yml --limit 5
+gh run watch FINALIZER_RUN_ID --repo 34dipity/domyjob --exit-status
+gh run download FINALIZER_RUN_ID --repo 34dipity/domyjob --name dist-ready-ORIGINAL_RUN_ID-ORIGINAL_ATTEMPT --dir dist-ready
+gh run download FINALIZER_RUN_ID --repo 34dipity/domyjob --name dist-verified-ORIGINAL_RUN_ID-ORIGINAL_ATTEMPT --dir dist-verified
 ```
 
 Read the original attempt from `dist-pending/manifest.json`.
@@ -291,8 +291,8 @@ The original source must match the protected release tag, while the finalizer ma
 For a published immutable release, set `RELEASE_TAG` to the selected `vVERSION` and verify GitHub's release attestation and the downloaded asset:
 
 ```sh
-gh release verify "$RELEASE_TAG" --repo P4suta/domyjob --format json
-gh release verify-asset "$RELEASE_TAG" ASSET --repo P4suta/domyjob --format json
+gh release verify "$RELEASE_TAG" --repo 34dipity/domyjob --format json
+gh release verify-asset "$RELEASE_TAG" ASSET --repo 34dipity/domyjob --format json
 ```
 
 Repeat `verify-asset` for the checksum file and both manifests, and check that the attested tag and commit are the intended release.
@@ -303,16 +303,17 @@ Manual rehearsals have no published release attestation.
 Set `ORIGINAL_REF` to the selected `refs/tags/vVERSION` and `ORIGINAL_SHA` to that tag's commit, resolving an annotated tag to its commit if necessary.
 For a manual rehearsal, use `refs/heads/main` and the original run's reviewed commit instead.
 Set `FINALIZER_SHA` to the derivation receipt's claimed `producer.sourceSha`; that claim becomes authenticated only after its verification succeeds.
+Version 0.0.0 has [commands of its own](#provenance-of-version-000).
 Verify both manifests before relying on their other fields:
 
 ```sh
-gh attestation verify build-manifest.json --repo P4suta/domyjob \
-  --signer-workflow P4suta/domyjob/.github/workflows/release.yml \
+gh attestation verify build-manifest.json --repo 34dipity/domyjob \
+  --signer-workflow 34dipity/domyjob/.github/workflows/release.yml \
   --source-ref "$ORIGINAL_REF" --source-digest "$ORIGINAL_SHA" \
   --signer-digest "$ORIGINAL_SHA" --deny-self-hosted-runners \
   --predicate-type https://slsa.dev/provenance/v1 --digest-alg sha256 --format json
-gh attestation verify release-derivation.json --repo P4suta/domyjob \
-  --signer-workflow P4suta/domyjob/.github/workflows/release-finalize.yml \
+gh attestation verify release-derivation.json --repo 34dipity/domyjob \
+  --signer-workflow 34dipity/domyjob/.github/workflows/release-finalize.yml \
   --source-ref refs/heads/main --source-digest "$FINALIZER_SHA" \
   --signer-digest "$FINALIZER_SHA" --deny-self-hosted-runners \
   --predicate-type https://slsa.dev/provenance/v1 --digest-alg sha256 --format json
@@ -338,3 +339,19 @@ Dependency review and the repository's deny, audit, and vet checks remain separa
   The published installer carries the ticket instead; the standalone executable in the internal verification archive requires an online notarization check.
 - On Windows, `Get-AuthenticodeSignature .\domyjob.exe | Format-List Status, SignerCertificate, TimeStamperCertificate` must report `Valid` with both certificates present.
   Compare the signer with the expected publisher and its DER certificate SHA-256 with the configured `WINDOWS_SIGNING_IDENTITY_SHA256`.
+
+### Provenance of version 0.0.0
+
+The attestations of version 0.0.0 carry the former login and the repository ID `1387413199`.
+Check both manifests, the archives, and the installers of this version with these two commands:
+
+```sh
+gh attestation download FILE --repo 34dipity/domyjob
+gh attestation verify FILE --bundle BUNDLE --repo P4suta/domyjob --format json \
+  --jq '.[].verificationResult.signature.certificate.sourceRepositoryIdentifier'
+```
+
+`BUNDLE` is the file that the first command writes.
+Accept `FILE` only when each printed line is the repository ID.
+Add the source, signer, and predicate options of the commands above, and name `P4suta/domyjob` in `--signer-workflow`.
+Leave out `--jq` to read the `runInvocationURI`.

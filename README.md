@@ -5,7 +5,7 @@ Persistent jobs over SSH that survive client disconnects.
 ## Installation
 
 ```sh
-git clone https://github.com/P4suta/domyjob.git
+git clone https://github.com/34dipity/domyjob.git
 cd domyjob
 mise x -- cargo install --locked --path crates/domyjob
 ```

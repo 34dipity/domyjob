@@ -8,7 +8,7 @@ use sha2::{Digest, Sha256};
 const LIMIT: u64 = 64 * 1024 * 1024;
 const JSON_LIMIT: u64 = 1024 * 1024;
 const DEADLINE: u64 = 7 * 24 * 60 * 60;
-const REPOSITORY: &str = "P4suta/domyjob";
+const REPOSITORY: &str = "34dipity/domyjob";
 const MANIFEST: &str = "manifest.json";
 pub(crate) const MAC_TARGETS: [&str; 2] = ["aarch64-apple-darwin", "x86_64-apple-darwin"];
 pub(crate) const TARGETS: [&str; 5] = [
@@ -1625,7 +1625,7 @@ mod tests {
         ));
         let manifest_duplicate = String::from_utf8(manifest_body).unwrap().replacen(
             '{',
-            "{\"repository\":\"P4suta/domyjob\",",
+            "{\"repository\":\"34dipity/domyjob\",",
             1,
         );
         assert_invalid(decode::<PendingManifest>(manifest_duplicate.as_bytes()));
@@ -1677,6 +1677,7 @@ mod tests {
         assert_eq!(manifest.source().version(), "1.2.3");
         let wire = serde_json::to_value(&manifest).unwrap();
         assert_eq!(wire.get("schemaVersion").unwrap(), 1);
+        assert_eq!(wire.get("repository").unwrap(), "34dipity/domyjob");
         assert!(wire.get("packages").is_none());
         assert_eq!(handoff.source(), &original);
         assert_eq!(handoff.dir(), directory.path());
